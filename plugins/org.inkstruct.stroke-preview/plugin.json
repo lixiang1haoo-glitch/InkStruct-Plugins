@@ -1,0 +1,14 @@
+{
+  "manifest_version": 1,
+  "id": "org.inkstruct.stroke-preview",
+  "name": "书写笔序预览",
+  "version": "1.0.0",
+  "author": "InkStruct",
+  "description": "按当前作业的实际笔序查看任意一笔，可逐笔对照和追踪。这个弹窗只用于预览。",
+  "icon": "preview.png",
+  "host": {
+    "min": "0.2.3",
+    "max_exclusive": "0.3.0"
+  },
+  "ui": "preview.ui.json"
+}

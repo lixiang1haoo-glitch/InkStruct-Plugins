@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "permissions": [
+    "ui.contribute",
+    "plotter.plan.read"
+  ],
+  "commands": [
+    {
+      "id": "stroke-preview",
+      "label": "书写笔序预览",
+      "placements": [
+        {
+          "surface": "plotter.menu",
+          "anchor": "plotter.operations",
+          "position": "within",
+          "overflow": "more"
+        }
+      ],
+      "enabled_when": [
+        "plotter.page_ready"
+      ],
+      "open_view": "stroke-preview-dialog"
+    }
+  ],
+  "views": [
+    {
+      "id": "stroke-preview-dialog",
+      "kind": "dialog",
+      "title": "书写笔序预览",
+      "context": "plotter.page_task",
+      "state": {
+        "ordinal": {
+          "initial": 1
+        },
+        "follow": {
+          "initial": false
+        }
+      },
+      "root": {
+        "type": "column",
+        "id": "layout",
+        "children": [
+          {
+            "type": "plot_preview",
+            "id": "preview",
+            "cursor": "ordinal",
+            "follow": "follow",
+            "style": "stroke_progress"
+          },
+          {
+            "type": "row",
+            "id": "controls",
+            "children": [
+              {
+                "type": "step_button",
+                "id": "previous",
+                "label": "上一笔",
+                "binding": "ordinal",
+                "delta": -1,
+                "min": 1,
+                "max_ref": "context.total_strokes"
+              },
+              {
+                "type": "slider",
+                "id": "seek",
+                "binding": "ordinal",
+                "label": "选择起笔",
+                "min": 1,
+                "max_ref": "context.total_strokes"
+              },
+              {
+                "type": "step_button",
+                "id": "next",
+                "label": "下一笔",
+                "binding": "ordinal",
+                "delta": 1,
+                "min": 1,
+                "max_ref": "context.total_strokes"
+              },
+              {
+                "type": "label",
+                "id": "count",
+                "format": "第 {ordinal} / {context.total_strokes} 笔"
+              },
+              {
+                "type": "toggle_icon",
+                "id": "follow-stroke",
+                "binding": "follow",
+                "label": "追踪当前笔",
+                "icon": "crosshair"
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "id": "actions",
+            "children": [
+              {
+                "type": "action",
+                "id": "cancel",
+                "label": "关闭",
+                "action": "view.close",
+                "style": "secondary"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
