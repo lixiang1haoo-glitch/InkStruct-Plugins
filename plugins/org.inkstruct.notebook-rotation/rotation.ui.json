@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "permissions": ["ui.contribute", "plotter.plan.read", "plotter.orientation.propose"],
+  "commands": [{
+    "id": "notebook-rotation",
+    "label": "本页旋转 180°",
+    "placements": [{"surface": "plotter.menu", "anchor": "plotter.operations", "position": "within", "overflow": "more"}],
+    "enabled_when": ["plotter.page_ready"],
+    "open_view": "orientation"
+  }],
+  "views": [{
+    "id": "orientation",
+    "kind": "plotter.page_orientation",
+    "title": "本子转向书写",
+    "context": "plotter.page_task"
+  }]
+}

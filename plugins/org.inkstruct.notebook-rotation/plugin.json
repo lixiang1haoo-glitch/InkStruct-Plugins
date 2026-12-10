@@ -1,0 +1,11 @@
+{
+  "manifest_version": 1,
+  "id": "org.inkstruct.notebook-rotation",
+  "name": "本子转向书写",
+  "version": "1.0.0",
+  "author": "InkStruct",
+  "description": "把书写面朝上的本子在桌面转半圈，对照预览重新对位，避开书脊和夹具。",
+  "icon": "rotation.png",
+  "host": {"min": "0.2.10", "max_exclusive": "0.3.0"},
+  "ui": "rotation.ui.json"
+}

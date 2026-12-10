@@ -14,7 +14,8 @@ RELEASES = "https://github.com/lixiang1haoo-glitch/InkStruct-Plugins/releases/do
 MAX_PACKAGE = 512 * 1024
 MAX_MEMBER = 128 * 1024
 PNG_HEADER = b"\x89PNG\r\n\x1a\n\x00\x00\x00\x0dIHDR"
-PERMISSIONS = {"ui.contribute", "plotter.plan.read", "plotter.start_at.propose"}
+LEGACY_PERMISSIONS = {"ui.contribute", "plotter.plan.read", "plotter.start_at.propose"}
+PERMISSIONS = LEGACY_PERMISSIONS | {"plotter.orientation.propose"}
 VERSION = r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)"
 PLUGIN_ID = r"[a-z][a-z0-9-]*(?:\.[a-z][a-z0-9-]*){2,}"
 
@@ -62,6 +63,8 @@ def build(folder):
         raise ValueError(f"{folder.name}: invalid or unsupported UI permissions")
     if not ui.get("commands") or not ui.get("views"):
         raise ValueError(f"{folder.name}: the package needs one or more commands and views")
+    if set(permissions) - LEGACY_PERMISSIONS and tuple(map(int, minimum.split("."))) < (0, 2, 10):
+        raise ValueError(f"{folder.name}: new capabilities require InkStruct 0.2.10 or newer")
     files = {"plugin.json": manifest_bytes, ui_name: ui_bytes}
     icon_data = b""
     if icon := manifest.get("icon"):
@@ -99,15 +102,18 @@ def main():
     if len(folders) > 250 or any(not path.is_dir() or path.is_symlink() for path in folders):
         raise ValueError("The plugins folder may contain up to 250 plugin directories.")
     entries = [build(folder) for folder in folders]
-    data = (json.dumps({"schema_version": 1, "plugins": entries}, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
-    if len(data) > 2 * 1024 * 1024:
-        raise ValueError("The public catalog exceeds 2 MiB.")
-    destination = ROOT / "catalog.json"
-    if args.check:
-        if not destination.exists() or destination.read_bytes() != data:
-            raise ValueError("Run python tools/build_catalog.py and commit catalog.json.")
-    else:
-        destination.write_bytes(data)
+    legacy = [entry for entry in entries if set(entry["permissions"]) <= LEGACY_PERMISSIONS]
+    for filename, version, clients in (("catalog.json", 1, legacy), ("catalog-v2.json", 2, entries)):
+        data = (json.dumps({"schema_version": version, "plugins": clients}, ensure_ascii=False, indent=2)
+                + "\n").encode("utf-8")
+        if len(data) > 2 * 1024 * 1024:
+            raise ValueError(f"{filename} exceeds 2 MiB.")
+        destination = ROOT / filename
+        if args.check:
+            if not destination.exists() or destination.read_bytes() != data:
+                raise ValueError(f"Run python tools/build_catalog.py and commit {filename}.")
+        else:
+            destination.write_bytes(data)
     print(f"Validated {len(entries)} plugins.")
 
 
