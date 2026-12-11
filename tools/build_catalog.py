@@ -15,7 +15,8 @@ MAX_PACKAGE = 512 * 1024
 MAX_MEMBER = 128 * 1024
 PNG_HEADER = b"\x89PNG\r\n\x1a\n\x00\x00\x00\x0dIHDR"
 LEGACY_PERMISSIONS = {"ui.contribute", "plotter.plan.read", "plotter.start_at.propose"}
-PERMISSIONS = LEGACY_PERMISSIONS | {"plotter.orientation.propose"}
+MINIMUM_HOSTS = {"plotter.orientation.propose": (0, 2, 10), "plotter.pressure.propose": (0, 2, 12)}
+PERMISSIONS = LEGACY_PERMISSIONS | MINIMUM_HOSTS.keys()
 VERSION = r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)"
 PLUGIN_ID = r"[a-z][a-z0-9-]*(?:\.[a-z][a-z0-9-]*){2,}"
 
@@ -63,8 +64,10 @@ def build(folder):
         raise ValueError(f"{folder.name}: invalid or unsupported UI permissions")
     if not ui.get("commands") or not ui.get("views"):
         raise ValueError(f"{folder.name}: the package needs one or more commands and views")
-    if set(permissions) - LEGACY_PERMISSIONS and tuple(map(int, minimum.split("."))) < (0, 2, 10):
-        raise ValueError(f"{folder.name}: new capabilities require InkStruct 0.2.10 or newer")
+    for permission in permissions:
+        required = MINIMUM_HOSTS.get(permission)
+        if required is not None and tuple(map(int, minimum.split("."))) < required:
+            raise ValueError(f"{folder.name}: {permission} requires InkStruct {'.'.join(map(str, required))} or newer")
     files = {"plugin.json": manifest_bytes, ui_name: ui_bytes}
     icon_data = b""
     if icon := manifest.get("icon"):
