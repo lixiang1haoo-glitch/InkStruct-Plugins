@@ -3,12 +3,12 @@
   "plugins": [
     {
       "id": "org.inkstruct.notebook-rotation",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "name": "本子转向书写",
       "author": "InkStruct",
-      "description": "把书写面朝上的本子在桌面转半圈，对照预览重新对位，避开书脊和夹具。",
+      "description": "可单独转向当前页，或让奇数页与偶数页交替转向。书写页会标出须旋转的页面，并显示对应的重新对位预览。",
       "host": {
-        "min": "0.2.10",
+        "min": "0.2.11",
         "max_exclusive": "0.3.0"
       },
       "permissions": [
@@ -17,9 +17,9 @@
         "ui.contribute"
       ],
       "icon": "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",
-      "url": "https://github.com/lixiang1haoo-glitch/InkStruct-Plugins/releases/download/org.inkstruct.notebook-rotation-v1.0.0/org.inkstruct.notebook-rotation-1.0.0.inkplugin",
-      "sha256": "5d2c4ab95ed43ac6f7230d7659199c1cb92a92723fab8a760440d2f1012f30ec",
-      "size": 3002
+      "url": "https://github.com/lixiang1haoo-glitch/InkStruct-Plugins/releases/download/org.inkstruct.notebook-rotation-v1.1.0/org.inkstruct.notebook-rotation-1.1.0.inkplugin",
+      "sha256": "f683af58fb505eceb9854ad20ef8e6fd4d848e091219a909e5a422dda7cdc542",
+      "size": 3050
     },
     {
       "id": "org.inkstruct.resume",
