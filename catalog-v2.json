@@ -62,23 +62,22 @@
     },
     {
       "id": "org.inkstruct.writing-pressure",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "name": "书写压力变换",
       "author": "InkStruct",
       "description": "把字体记录的压力映射为轻笔与重笔之间的落笔高度。",
       "host": {
-        "min": "0.2.12",
+        "min": "0.2.14",
         "max_exclusive": "0.3.0"
       },
       "permissions": [
-        "plotter.plan.read",
         "plotter.pressure.propose",
         "ui.contribute"
       ],
       "icon": "",
-      "url": "https://github.com/lixiang1haoo-glitch/InkStruct-Plugins/releases/download/org.inkstruct.writing-pressure-v1.0.0/org.inkstruct.writing-pressure-1.0.0.inkplugin",
-      "sha256": "b4c62e72966ddece1a9dee3e7a8c6ae8ddd88bcc71b0ce1b5ef5cf4ee10bb524",
-      "size": 1109
+      "url": "https://github.com/lixiang1haoo-glitch/InkStruct-Plugins/releases/download/org.inkstruct.writing-pressure-v1.1.0/org.inkstruct.writing-pressure-1.1.0.inkplugin",
+      "sha256": "5f93523bd02776aaaa01d59e3eeeebe3f88a2f984b9a2672be4419bbf1a064d1",
+      "size": 842
     }
   ]
 }

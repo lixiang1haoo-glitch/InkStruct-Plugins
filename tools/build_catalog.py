@@ -62,8 +62,17 @@ def build(folder):
     if (ui.get("schema_version") != 1 or not isinstance(permissions, list)
             or not {"ui.contribute"} <= set(permissions) <= PERMISSIONS or len(set(permissions)) != len(permissions)):
         raise ValueError(f"{folder.name}: invalid or unsupported UI permissions")
-    if not ui.get("commands") or not ui.get("views"):
-        raise ValueError(f"{folder.name}: the package needs one or more commands and views")
+    views = ui.get("views")
+    settings = ui.get("settings_view")
+    if not isinstance(views, list) or not views:
+        raise ValueError(f"{folder.name}: the package needs one or more views")
+    if settings is not None:
+        settings_views = [view for view in views if isinstance(view, dict)
+                          and view.get("id") == settings and view.get("context") == "plugin.settings"]
+        if not isinstance(settings, str) or not settings or len(settings_views) != 1:
+            raise ValueError(f"{folder.name}: settings_view must reference one plugin.settings view")
+    elif not ui.get("commands"):
+        raise ValueError(f"{folder.name}: the package needs a command or a settings view")
     for permission in permissions:
         required = MINIMUM_HOSTS.get(permission)
         if required is not None and tuple(map(int, minimum.split("."))) < required:

@@ -7,7 +7,7 @@
 | [断墨续写](plugins/org.inkstruct.resume) | 对照纸面找到断墨笔画，从选中的一笔开始续写。本插件随 InkStruct 安装，仓库同时提供插件源码和版本包。 |
 | [书写笔序预览](plugins/org.inkstruct.stroke-preview) | 按实际笔序检查当前页的笔画。下载并启用后，在写字机面板的「更多」中打开。 |
 | [本子转向书写](plugins/org.inkstruct.notebook-rotation) | 单页或奇偶页交替旋转 180°，按对应方向预览、对位和书写。可从在线插件库获取。 |
-| [书写压力变换](plugins/org.inkstruct.writing-pressure) | 将字体记录的压力映射为写字机落笔高度。需要 InkStruct Windows 0.2.12 或更新的 0.2.x 版本，可从在线插件库获取。 |
+| [书写压力变换](plugins/org.inkstruct.writing-pressure) | 将字体记录的压力映射为写字机落笔高度。在插件库中标定轻笔和重笔。1.1.0 需要 InkStruct Windows 0.2.14 或更新的 0.2.x 版本，平面点动和试写需要 0.2.16。 |
 
 插件下载后默认停用。在「已安装」中查看使用入口和权限，再打开「启用插件」开关。
 
